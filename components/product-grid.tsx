@@ -301,7 +301,6 @@ export default function ProductGrid() {
       )}
 
       {/* Cuadrícula de Productos */}
-
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {displayedProducts.map((product) => (
           <div
@@ -398,7 +397,9 @@ export default function ProductGrid() {
                         encryptIdPublic(product.id.toString()) || ""
                       );
 
-                      router.push(`/product/${productIdEncrypted}`);
+                      console.log(`${productIdEncrypted}`)
+
+                    router.push(`/product/${productIdEncrypted}`);
                     }}
                   >
                     Ver Detalles

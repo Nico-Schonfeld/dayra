@@ -50,25 +50,25 @@ export default function CartPage() {
     setIsProcessing(true);
 
     const orderId = generateOrderId();
-    let message = `🛍️ *NUEVO PEDIDO*\n`;
-    message += `📋 *ID de Orden:* ${orderId}\n\n`;
+    let message = `*NUEVO PEDIDO*\n`;
+    message += `*ID de Orden:* ${orderId}\n\n`;
     message += `*PRODUCTOS SELECCIONADOS:*\n`;
 
     items.forEach((item, index) => {
       message += `---------------------------\n`;
       message += `*${index + 1}. ${item.name}*\n`;
-      message += `💰 Precio: $${item.price.toFixed(2)}\n`;
-      message += `📦 Cantidad: ${item.quantity}\n`;
-      if (item.color) message += `🎨 Color: ${item.color}\n`;
-      if (item.size) message += `📏 Talle: ${item.size}\n`;
-      message += `💵 Subtotal: $${(item.price * item.quantity).toFixed(2)}\n`;
+      message += `Precio: $${item.price.toFixed(2)}\n`;
+      message += `Cantidad: ${item.quantity}\n`;
+      if (item.color) message += `Color: ${item.color}\n`;
+      if (item.size) message += `Talle: ${item.size}\n`;
+      message += `Subtotal: $${(item.price * item.quantity).toFixed(2)}\n`;
     });
 
     message += `\n---------------------------\n`;
     message += `*RESUMEN DEL PEDIDO*\n`;
-    message += `💰 *Total a Pagar:* $${total.toFixed(2)}\n\n`;
+    message += `*Total a Pagar:* $${total.toFixed(2)}\n\n`;
     message += `¡Hola! Me interesa realizar este pedido. ¿Podrías confirmarme la disponibilidad y los métodos de pago disponibles?\n\n`;
-    message += `¡Gracias! 🙏`;
+    message += `¡Gracias!`;
 
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${process.env.NEXT_PUBLIC_PHONE_WP}?text=${encodedMessage}`;
